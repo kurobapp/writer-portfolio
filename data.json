@@ -1,0 +1,85 @@
+{
+  "skills": [
+    {
+      "type": "writing",
+      "category": "SEOライティング",
+      "detail": "検索意図の分析から構成案の作成、本文執筆まで一貫して対応。キーワード選定と読みやすさを両立させます。"
+    },
+    {
+      "type": "writing",
+      "category": "テック系記事",
+      "detail": "プログラミング・Web技術の解説記事が得意分野。開発経験があるからこそ書ける、正確でかみ砕いた説明。"
+    },
+    {
+      "type": "writing",
+      "category": "構成・取材ライティング",
+      "detail": "記事全体の構成設計、取材をもとにしたライティングにも対応。読み手に伝わる流れを組み立てます。"
+    },
+    {
+      "type": "writing",
+      "category": "ブログ運営",
+      "detail": "自身のブログを企画・執筆・運用。記事を書くだけでなく「届けて読まれる」までを考えます。"
+    },
+    {
+      "type": "dev",
+      "category": "Web開発",
+      "detail": "JavaScript / TypeScript / Next.js / React / Node.js。リアルタイム同期アプリの個人開発経験あり。"
+    },
+    {
+      "type": "dev",
+      "category": "インフラ・資格",
+      "detail": "Docker / Supabase / Prisma / GitHub Actions。基本情報技術者試験 取得。"
+    }
+  ],
+  "posts": [
+    {
+      "date": "2026-07-08",
+      "tag": "お知らせ",
+      "title": "ブログ、はじめます",
+      "description": "ペンネーム「くろばっぷ」として、IT・テック領域を中心に記事を書いていきます。最初の記事を近日公開予定です。",
+      "url": ""
+    }
+  ],
+  "works": [
+    {
+      "type": "writing",
+      "tag": "Web Writing",
+      "title": "クラウドワークスでの記事執筆",
+      "featured": true,
+      "description": "クラウドワークス(CrowdWorks)にてWebライターとして記事を執筆。継続的に案件を受注し、実際に報酬を得た実績があります。SEOを意識しつつ、読み手に伝わる構成と言葉選びを大切にしています。",
+      "tech": ["CrowdWorks", "SEO", "構成作成", "執筆"],
+      "link": "",
+      "linkText": ""
+    },
+    {
+      "type": "dev",
+      "tag": "Gamified Web App",
+      "title": "Pac-Done",
+      "featured": false,
+      "description": "Todo管理とレトロゲームを同期。タスクをゴーストに見立て、消化による退治体験を実装。期限切れタスクのゴースト加速機能を搭載。",
+      "tech": ["JavaScript", "HTML5", "CSS3", "localStorage"],
+      "link": "https://kurobapp.github.io/Pac-Done/",
+      "linkText": "作品を見る"
+    },
+    {
+      "type": "dev",
+      "tag": "Online Game",
+      "title": "Hallucination",
+      "featured": false,
+      "description": "サイバー空間人狼。システムが偽情報を提示する「ハルシネーション」機能を搭載。Supabase Realtimeによる状態同期を実装。",
+      "tech": ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+      "link": "https://hallucination-nine.vercel.app/",
+      "linkText": "作品を見る"
+    },
+    {
+      "type": "dev",
+      "tag": "Full-stack Web App",
+      "title": "Next.js Blog App",
+      "featured": false,
+      "description": "App Router採用のブログ。検索・カテゴリ絞り込み、管理者向けCRUD、ドラッグ&ドロップによる並び替え機能を実装。",
+      "tech": ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+      "link": "https://github.com/kurobapp/next-blog-app",
+      "linkText": "ソースを見る"
+    }
+  ]
+}

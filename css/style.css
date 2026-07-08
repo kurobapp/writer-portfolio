@@ -1,0 +1,924 @@
+/* ==========================================================
+   くろばっぷ Portfolio — 墨と波 (Ink & Wave)
+   ========================================================== */
+
+:root {
+    --washi: #f6f1e7; /* 和紙 */
+    --washi-deep: #ede5d4;
+    --ink: #1c1a17; /* 墨 */
+    --ink-soft: #4a453d;
+    --ink-faint: #857e70;
+    --shu: #b7282e; /* 朱 */
+    --ai: #23486e; /* 藍 */
+    --ai-light: #3d6b98;
+    --line: rgba(28, 26, 23, 0.14);
+    --card: rgba(255, 253, 248, 0.82);
+    --serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+    --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+    --mono: "JetBrains Mono", monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--sans);
+    background: var(--washi);
+    color: var(--ink);
+    line-height: 1.9;
+    overflow-x: hidden;
+}
+
+.mono {
+    font-family: var(--mono);
+}
+
+::selection {
+    background: var(--shu);
+    color: var(--washi);
+}
+
+/* ---------- 背景の青海波 ---------- */
+.seigaiha-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-color: var(--washi);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%2323486e' stroke-opacity='0.10' stroke-width='1.4'%3E%3Cpath d='M0 40a40 40 0 0 1 80 0'/%3E%3Cpath d='M0 40a30 30 0 0 1 60 0' transform='translate(10 10)'/%3E%3Cpath d='M0 40a20 20 0 0 1 40 0' transform='translate(20 20)'/%3E%3Cpath d='M-40 40a40 40 0 0 1 80 0'/%3E%3Cpath d='M40 40a40 40 0 0 1 80 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 40px;
+    mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.9),
+        rgba(0, 0, 0, 0.25) 40%,
+        rgba(0, 0, 0, 0.55)
+    );
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.9),
+        rgba(0, 0, 0, 0.25) 40%,
+        rgba(0, 0, 0, 0.55)
+    );
+}
+
+/* ---------- プログレスバー ---------- */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--ink), var(--shu));
+    z-index: 200;
+}
+
+/* ---------- ヘッダー ---------- */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(246, 241, 231, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+
+nav {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.logo-seal {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--shu);
+    color: var(--washi);
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    box-shadow: 1px 2px 0 rgba(28, 26, 23, 0.25);
+}
+
+.logo-text {
+    font-family: var(--serif);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+nav ul {
+    display: flex;
+    gap: 1.6rem;
+    list-style: none;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    letter-spacing: 0.08em;
+    position: relative;
+    padding-bottom: 2px;
+}
+
+nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: var(--shu);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+nav ul a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ---------- セクション共通 ---------- */
+main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+section {
+    padding: 6rem 0 4rem;
+    position: relative;
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.6rem;
+}
+
+.section-index {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--washi);
+    background: var(--ink);
+    width: 2.4rem;
+    height: 2.4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50% 46% 52% 48% / 48% 52% 46% 52%; /* 墨だまり風 */
+    flex-shrink: 0;
+}
+
+.section-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.jp-sub {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink-faint);
+    margin-left: 0.8rem;
+    letter-spacing: 0.14em;
+}
+
+/* ---------- スクロール出現 ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- HERO ---------- */
+#hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 7rem;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-eyebrow {
+    color: var(--ai);
+    letter-spacing: 0.3em;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+}
+
+/* 筆のかすれ風の下地 */
+.brush-bg {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.15em;
+}
+
+.brush-bg::before {
+    content: "";
+    position: absolute;
+    inset: 58% -2% 4% -3%;
+    background: linear-gradient(
+        92deg,
+        rgba(183, 40, 46, 0.32),
+        rgba(183, 40, 46, 0.16) 60%,
+        rgba(183, 40, 46, 0.3)
+    );
+    border-radius: 6px 60px 10px 50px / 30px 8px 40px 10px;
+    transform: skewX(-6deg) rotate(-0.6deg);
+    z-index: -1;
+}
+
+.hero-role {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 3vw, 1.6rem);
+    color: var(--ink-soft);
+    letter-spacing: 0.14em;
+    margin-bottom: 1.6rem;
+}
+
+.amp {
+    color: var(--shu);
+    font-style: italic;
+}
+
+.hero-lead {
+    max-width: 34em;
+    margin-bottom: 1.4rem;
+}
+
+.hero-meta {
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+}
+
+.hero-scroll {
+    display: inline-block;
+    margin-top: 3rem;
+    color: var(--ai);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+/* 北斎風の波 */
+.hero-wave {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100vw;
+    height: 180px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-wave .wave {
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    height: 100%;
+}
+
+.wave-back {
+    fill: rgba(35, 72, 110, 0.28);
+    animation: drift 26s linear infinite;
+}
+
+.wave-front {
+    fill: rgba(35, 72, 110, 0.5);
+    animation: drift 16s linear infinite reverse;
+}
+
+@keyframes drift {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- 墨の飛沫 ---------- */
+.splat {
+    position: absolute;
+    fill: var(--ink);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.splat-1 {
+    width: clamp(160px, 24vw, 300px);
+    top: 10%;
+    right: -3%;
+    opacity: 0.12;
+    transform: rotate(18deg);
+}
+
+.splat-2 {
+    width: clamp(100px, 15vw, 190px);
+    bottom: 26%;
+    left: -4%;
+    opacity: 0.08;
+    transform: rotate(-32deg);
+}
+
+.splat-3 {
+    width: clamp(120px, 18vw, 220px);
+    top: 4%;
+    right: 2%;
+    opacity: 0.07;
+    transform: rotate(64deg);
+}
+
+/* クリックで飛ぶ墨 */
+.ink-drop {
+    position: fixed;
+    pointer-events: none;
+    z-index: 300;
+    transform: translate(-50%, -50%);
+    animation: drop-fade 1.1s ease-out forwards;
+}
+
+.ink-drop path,
+.ink-drop circle {
+    fill: var(--ink);
+}
+
+@keyframes drop-fade {
+    0% {
+        opacity: 0.55;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    }
+    40% {
+        opacity: 0.4;
+        transform: translate(-50%, -50%) scale(1) rotate(12deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.25) rotate(20deg);
+    }
+}
+
+/* ---------- 波の区切り線 ---------- */
+.wave-divider {
+    height: 60px;
+    overflow: hidden;
+}
+
+.wave-divider svg {
+    width: 100%;
+    height: 100%;
+}
+
+.wave-divider path {
+    fill: none;
+    stroke: var(--ai);
+    stroke-opacity: 0.35;
+    stroke-width: 2;
+}
+
+/* ---------- ABOUT ---------- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.about-text p + p {
+    margin-top: 1.2rem;
+}
+
+.about-text strong {
+    font-family: var(--serif);
+    color: var(--shu);
+}
+
+.about-facts {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.6rem;
+    position: relative;
+    box-shadow: 3px 4px 0 rgba(28, 26, 23, 0.08);
+}
+
+.about-facts dl > div {
+    display: flex;
+    flex-direction: column;
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.about-facts dl > div:last-child {
+    border-bottom: none;
+}
+
+.about-facts dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--ai);
+    text-transform: uppercase;
+}
+
+.about-facts dd {
+    font-weight: 500;
+}
+
+/* 落款(印鑑) */
+.hanko {
+    position: absolute;
+    right: 1.1rem;
+    bottom: 1.1rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    display: grid;
+    place-items: center;
+    color: var(--shu);
+    border: 2.5px solid var(--shu);
+    border-radius: 6px;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 800;
+    transform: rotate(-6deg);
+    opacity: 0.85;
+}
+
+/* ---------- SKILLS ---------- */
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.4rem 1.5rem;
+    box-shadow: 3px 4px 0 rgba(28, 26, 23, 0.08);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 5px 8px 0 rgba(28, 26, 23, 0.12);
+}
+
+.skill-card h3 {
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+    padding-left: 0.8rem;
+    border-left: 4px solid var(--shu);
+}
+
+.skill-card.writing h3 {
+    border-left-color: var(--ai);
+}
+
+.skill-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+/* ---------- WORKS ---------- */
+.works-filter {
+    display: flex;
+    gap: 0.7rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.works-filter button {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    padding: 0.45rem 1.3rem;
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.works-filter button:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.works-filter button.active {
+    background: var(--ink);
+    color: var(--washi);
+    border-color: var(--ink);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.4rem;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    box-shadow: 3px 4px 0 rgba(28, 26, 23, 0.08);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 5px 8px 0 rgba(28, 26, 23, 0.12);
+}
+
+.project-card.featured {
+    border-top: 4px solid var(--shu);
+    grid-column: 1 / -1;
+}
+
+.project-card.hidden {
+    display: none;
+}
+
+.project-tag {
+    align-self: flex-start;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ai);
+    border: 1px solid rgba(35, 72, 110, 0.35);
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+}
+
+.project-card.featured .project-tag {
+    color: var(--shu);
+    border-color: rgba(183, 40, 46, 0.4);
+}
+
+.project-card h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+}
+
+.project-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+}
+
+.tech-list li {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    background: rgba(28, 26, 23, 0.06);
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+}
+
+.project-link {
+    align-self: flex-start;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--shu);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+}
+
+.project-link::after {
+    content: " →";
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- BLOG ---------- */
+.blog-lead {
+    margin-bottom: 2rem;
+    color: var(--ink-soft);
+}
+
+.post-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-item {
+    padding: 1.4rem 0.4rem;
+    border-bottom: 1px dashed var(--line);
+    transition: background 0.25s ease;
+}
+
+.post-item:first-child {
+    border-top: 1px dashed var(--line);
+}
+
+.post-item:hover {
+    background: rgba(255, 253, 248, 0.7);
+}
+
+.post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.post-meta time {
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+}
+
+.post-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--ai);
+    border: 1px solid rgba(35, 72, 110, 0.35);
+    border-radius: 999px;
+    padding: 0.05rem 0.7rem;
+}
+
+.post-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+}
+
+.post-title a {
+    color: var(--ink);
+    text-decoration: none;
+    background-image: linear-gradient(var(--shu), var(--shu));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 2px;
+    transition: background-size 0.3s ease;
+}
+
+.post-title a:hover {
+    color: var(--shu);
+    background-size: 100% 2px;
+}
+
+.post-soon {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--ink-faint);
+    margin-left: 0.5rem;
+}
+
+.post-desc {
+    color: var(--ink-soft);
+    font-size: 0.93rem;
+    max-width: 42em;
+}
+
+.post-empty {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    background: var(--card);
+    border: 1px dashed var(--line);
+    border-radius: 4px;
+    padding: 1.6rem;
+    color: var(--ink-soft);
+}
+
+.post-empty-seal {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    color: var(--washi);
+    background: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    border-radius: 50% 46% 52% 48% / 48% 52% 46% 52%;
+    transform: rotate(-6deg);
+}
+
+/* ---------- CONTACT ---------- */
+.contact-lead {
+    max-width: 36em;
+    margin-bottom: 2rem;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+}
+
+.button {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    padding: 0.75rem 1.7rem;
+    background: var(--ink);
+    color: var(--washi);
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 3px 4px 0 rgba(28, 26, 23, 0.18);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 5px 7px 0 rgba(28, 26, 23, 0.2);
+    background: var(--shu);
+    border-color: var(--shu);
+}
+
+.button.secondary {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: 3px 4px 0 rgba(28, 26, 23, 0.1);
+}
+
+.button.secondary:hover {
+    background: var(--ink);
+    color: var(--washi);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    margin-top: 4rem;
+    position: relative;
+}
+
+.footer-wave {
+    height: 100px;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.footer-wave svg {
+    width: 100%;
+    height: 100%;
+}
+
+.footer-wave path {
+    fill: var(--ink);
+}
+
+.footer-status {
+    background: var(--ink);
+    color: rgba(246, 241, 231, 0.75);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 1.4rem 1.5rem 2rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+}
+
+.footer-status span {
+    color: var(--washi);
+}
+
+.to-top {
+    color: var(--washi);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(246, 241, 231, 0.4);
+}
+
+.to-top:hover {
+    border-bottom-color: var(--washi);
+}
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 760px) {
+    nav ul {
+        gap: 1rem;
+    }
+
+    nav ul a {
+        font-size: 0.82rem;
+    }
+
+    .logo-text {
+        display: none;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    section {
+        padding: 4.5rem 0 3rem;
+    }
+
+    .footer-status {
+        gap: 0.8rem;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .wave-back,
+    .wave-front,
+    .hero-scroll {
+        animation: none;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
